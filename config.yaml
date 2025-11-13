@@ -1,0 +1,49 @@
+# Configuration file for Tennis/Volleyball Analysis
+
+# Video Settings
+video:
+  input_path: "input_videos/input_video.mp4"
+  output_path: "output_videos/output_video.avi"
+  frame_rate: 24  # Frames per second
+
+# Model Paths
+models:
+  player_model: "yolov8x"  # YOLOv8 model for player detection
+  ball_model: "models/yolo5_last.pt"  # Fine-tuned YOLO model for ball detection
+  court_model: "models/keypoints_model.pth"  # ResNet50 court keypoints model
+
+# Tracking Configuration
+tracking:
+  use_cache: true  # Use cached detection results if available
+  player_stub: "tracker_stubs/player_detections.pkl"
+  ball_stub: "tracker_stubs/ball_detections.pkl"
+
+# Ball Detection Settings
+ball_detection:
+  confidence_threshold: 0.15  # Minimum confidence for ball detections
+  minimum_change_frames: 25  # Minimum frames between ball shot detections
+
+# Player Settings
+player:
+  # Average player height used for distance calculations (in meters)
+  average_height: 1.75
+
+# Court Settings
+court:
+  # Court dimensions (in meters)
+  width: 10.97  # Width of tennis court (singles: 8.23m, doubles: 10.97m)
+  length: 23.77  # Length of tennis court
+
+# Visualization Settings
+visualization:
+  show_bboxes: true  # Show bounding boxes around players and ball
+  show_keypoints: true  # Show court keypoints
+  show_mini_court: true  # Show mini court visualization
+  show_stats: true  # Show player statistics
+  show_frame_numbers: true  # Show frame numbers on video
+
+# Output Settings
+output:
+  save_detections: true  # Save detection results to pickle files
+  save_stats: false  # Save statistics to CSV file
+  stats_file: "output_videos/player_stats.csv"
